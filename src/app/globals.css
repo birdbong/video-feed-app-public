@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+/* Semantic colors. Light values here, dark values below; both map to Tailwind
+   utilities through @theme (bg-bg, text-fg, border-line, bg-card, text-muted, ...). */
+:root {
+  --bg: #f9f9f9;
+  --fg: #0f0f0f;
+  --muted: #606060;
+  --card: #ffffff;
+  --card-hover: #f2f2f2;
+  --line: #e3e3e3;
+  --accent: #0f0f0f;
+  --accent-fg: #ffffff;
+  --danger: #c4302b;
+  --chip: #eeeeee;
+  --chip-active: #0f0f0f;
+  --chip-active-fg: #ffffff;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f0f0f;
+    --fg: #f1f1f1;
+    --muted: #aaaaaa;
+    --card: #181818;
+    --card-hover: #222222;
+    --line: #2b2b2b;
+    --accent: #f1f1f1;
+    --accent-fg: #0f0f0f;
+    --danger: #ff6b66;
+    --chip: #272727;
+    --chip-active: #f1f1f1;
+    --chip-active-fg: #0f0f0f;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-card-hover: var(--card-hover);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-danger: var(--danger);
+  --color-chip: var(--chip);
+  --color-chip-active: var(--chip-active);
+  --color-chip-active-fg: var(--chip-active-fg);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Hide scrollbars on horizontal chip rows while keeping them scrollable. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Native <dialog> styling */
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
